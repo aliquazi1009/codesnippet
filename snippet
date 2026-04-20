@@ -1,0 +1,22 @@
+function resetActivityCheckboxState() {
+    // After Apex saves, reset all left-panel cards to a clean slate
+    document.querySelectorAll('.activity-main-block .activity-sub-block').forEach(function(card) {
+        var checkbox = card.querySelector('.custom-checkbox');
+        if (checkbox) checkbox.checked = false;
+        card.classList.remove('selected-state');
+        card.dataset.added = "false";  // ← This is the critical reset
+    });
+
+    // Reset warning and buttons
+    var warningBox = document.getElementById('activity-limit-warning');
+    if (warningBox) warningBox.classList.add('slds-hide');
+
+    var addBtnTop = document.getElementById('addSelectedBtn');
+    var addBtnBottom = document.getElementById('addSelectedBtn_bottom');
+    if (addBtnTop) addBtnTop.style.display = "none";
+    if (addBtnBottom) addBtnBottom.style.display = "none";
+
+    // Refresh counters
+    updateMainCounter();
+    updateEmptyState();
+}
